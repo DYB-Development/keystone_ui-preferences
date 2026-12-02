@@ -62,12 +62,14 @@ class AppearancePreviewTest < ActionView::TestCase
     assert_equal [ "Dashboard", "Customers", "Reports" ], preview.css(".ks-sidebar .#{Keystone::Ui::NavigationComponent::SIDEBAR_TAB_CLASSES}").map(&:text)
   end
 
-  test "the appearance section's preview draws the same components once on a light side and once on a dark side" do
+  test "the appearance section's preview draws the same components once on a light side and once on a dark side, apart from its field ids" do
     render_section
 
     sides = css_select("[data-theme-preview] [data-theme]")
 
-    assert_equal [ %w[light dark], 1 ], [ sides.map { |side| side["data-theme"] }, sides.map(&:inner_html).uniq.size ]
+    drawn = sides.map { |side| side.inner_html.gsub(/ (id|for|name)="[^"]*"/, "") }
+
+    assert_equal [ %w[light dark], 1 ], [ sides.map { |side| side["data-theme"] }, drawn.uniq.size ]
   end
 
   test "the preview's chart series carry no colour of their own, so the chart draws them in the theme's chart colours" do
@@ -153,5 +155,13 @@ class AppearancePreviewTest < ActionView::TestCase
     render_section
 
     assert_empty css_select("[data-theme-preview]").to_html.scan(%r{https?://|//[a-z]|@import|url\(|font-family|<link|<script})
+  end
+
+  test "the appearance section's preview gives no two fields the same id on its light and dark sides" do
+    render_section
+
+    ids = css_select("[data-theme-preview] [id]").map { |element| element["id"] }
+
+    assert_empty ids.select { |id| ids.count(id) > 1 }.uniq
   end
 end
