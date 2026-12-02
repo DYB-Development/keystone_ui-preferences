@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-02
+
 ### Changed
 - The tab order section offers no button that would move a tab ahead of one declared with keystone_ui's `stays_first: true`.
 - The gem requires keystone_ui 0.117.0 or later.
