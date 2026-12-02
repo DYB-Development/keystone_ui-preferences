@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- The theme preview's sample fields take ids of their own on each side and in each appearance section, so a page showing both sections repeats no id.
+
 ## [0.10.2] - 2026-10-21
 
 ### Fixed
