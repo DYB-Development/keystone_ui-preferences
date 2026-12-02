@@ -146,6 +146,17 @@ class NavigationOrderPartialTest < ActionView::TestCase
     assert_nil tab_moves("down")["overview"]
   end
 
+  test "the tab after one declared to stay first has no Up button" do
+    KeystoneUi.configuration.navigation_group("Help") do |group|
+      group.tab :overview, label: "Overview", href: "/help", permitted: ->(_view) { true }, stays_first: true
+      group.tab :guides, label: "Guides", href: "/guides", permitted: ->(_view) { true }
+    end
+
+    render_section
+
+    assert_nil tab_moves("up")["guides"]
+  end
+
   test "the tab order section has a Reset button that asks to go back to the declared order" do
     render_section
 

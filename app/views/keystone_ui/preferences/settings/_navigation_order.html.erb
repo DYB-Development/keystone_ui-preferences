@@ -31,7 +31,7 @@
           <%= ui_grid(cols: { default: 1, sm: 2 }, gap: :sm) do %>
             <span data-tab-label><%= tab.label %></span>
             <%= ui_grid(cols: { default: 2 }, gap: :sm) do %>
-              <% if tab_index.positive? %>
+              <% if tab_index > tabs.count(&:stays_first?) %>
                 <%= form_with(url: submit_url, method: :patch, data: { turbo: false, tab_move: "up" }) do %>
                   <%= hidden_field_tag "order", arrangement.tab_moved(group_index, tab_index, -1).to_json, id: nil %>
                   <%= ui_button(label: "Up", type: :submit, variant: :secondary, size: :sm) %>
